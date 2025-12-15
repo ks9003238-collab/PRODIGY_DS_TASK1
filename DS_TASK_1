@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Read the CSV file
+df = pd.read_csv("population_practice_dataset.csv")
+
+# Create age groups (categorical)
+age_groups = ["0-18", "19-30", "31-45", "46-60", "60+"]
+
+# Count people in each age group
+counts = [
+    (df["Age"] <= 18).sum(),
+    ((df["Age"] >= 19) & (df["Age"] <= 30)).sum(),
+    ((df["Age"] >= 31) & (df["Age"] <= 45)).sum(),
+    ((df["Age"] >= 46) & (df["Age"] <= 60)).sum(),
+    (df["Age"] > 60).sum()
+]
+
+# Create bar chart
+plt.bar(age_groups, counts)
+
+# Labels and title
+plt.xlabel("Age Groups")
+plt.ylabel("Number of People")
+plt.title("Age Distribution (Bar Chart)")
+
+# Show chart
+plt.show()
